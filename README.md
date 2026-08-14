@@ -1,54 +1,34 @@
 # SelfDB
 
-SelfDB is a lightweight database management system written in C++17.
+This is my small DBMS project in C++.
 
-The main idea behind the project is to represent database tables as C++ classes and records as typed `vector` collections. Instead of storing the schema separately in a conventional database format, SelfDB persists the database structure through generated C++ source code.
+The main idea is that the database is also a C++ program. Tables are stored as classes in `database.cpp` and records are stored in vectors.
 
-## Features
+The manager program reads `database.cpp`, changes it when a database operation is performed and then compiles the new file.
 
-- Create and drop tables
-- Add, rename and remove columns
-- Insert, update and delete records
-- Select and display records
-- Describe table schemas
-- Schema and value validation
-- Schema migration while preserving existing records
-- Automatic source generation and rewriting
-- Recompilation and validation of generated database source
-- Dynamic generation of C++ query programs
+## Things implemented
 
-## How it works
+- Create Table
+- Drop Table
+- Alter Table
+  - Add Column
+  - Rename Column
+  - Drop Column
+- Insert Data
+- Update Data
+- Delete Data
+- Select / Display Data
+- Describe Table
+- Generate `showRecords.cpp`
+- Compile the generated database after changes
 
-A table is represented internally as a C++ class, while its columns and records are represented using typed C++ structures and collections.
-
-When a schema or data operation changes the database, SelfDB:
-
-1. Parses the existing database source.
-2. Applies the requested change.
-3. Generates the updated C++ source.
-4. Writes the new source to disk.
-5. Recompiles the generated source.
-6. Validates the resulting database representation.
-
-Query operations can also generate a separate `showRecords.cpp` program for displaying table contents.
+## Compile
 
 ```text
-Database Operation
-        |
-        v
- Parse Existing Source
-        |
-        v
- Modify Schema / Data
-        |
-        v
- Generate C++ Source
-        |
-        v
- Write database.cpp
-        |
-        v
- Compile
-        |
-        v
- Validate
+g++ -std=c++17 manage1.cpp -o manage1
+./manage1
+```
+
+There is also a small `test2.cpp` file which includes `database.cpp` directly and checks the generated classes and records.
+
+The project is intentionally based around source code generation rather than using an existing database library. The database schema is therefore represented by C++ classes and changing the schema changes the source file itself.
